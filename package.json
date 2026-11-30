@@ -2,8 +2,8 @@
   "name": "@adaptive-ds/porkbun-client",
   "version": "0.1.0",
   "scripts": {
-    "build": "rm -rf ./dist && bun tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
-    "check": "bun tsc --noEmit",
+    "build": "rm -rf ./dist && bunx tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
+    "check": "bunx tsc --noEmit",
     "format": "biome format --write src package.json tsconfig.json tsconfig.lib.json biome.json",
     "test": "bun test src",
     "test:e2e": "bun test ./e2e/*.e2e.ts",
