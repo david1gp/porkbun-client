@@ -4,7 +4,7 @@
   "scripts": {
     "build": "rm -rf ./dist && bunx tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
     "check": "bunx tsc --noEmit",
-    "format": "biome format --write src package.json tsconfig.json tsconfig.lib.json biome.json",
+    "format": "biome format --write .",
     "test": "bun test src",
     "test:e2e": "bun test ./e2e/*.e2e.ts",
     "test:w": "bun test --watch",
@@ -12,7 +12,7 @@
     "update": "bun update",
     "clean": "rm -rf ./dist",
     "reset": "rm -rf ./node_modules",
-    "lint": "biome check src e2e"
+    "lint": "biome check ."
   },
   "peerDependencies": {
     "@adaptive-ds/result": "^0.6.0",
@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@adaptive-ds/result": "^0.6.0",
-    "@biomejs/biome": "^2.6.5",
+    "@biomejs/biome": "^2.6.11",
     "@types/bun": "^1.4.4",
     "typescript": "^7.1.2",
     "valibot": "^1.2.0"
@@ -35,7 +35,7 @@
   },
   "private": false,
   "license": "MIT",
-  "description": "Fully typed, Result-based TypeScript client and CLI for the Porkbun API v3 (domains, DNS, SSL, email, hosting, webhooks, Cloudflare, \u2026).",
+  "description": "Fully typed, Result-based TypeScript client and CLI for the Porkbun API v3 (domains, DNS, SSL, email, hosting, webhooks, Cloudflare, …).",
   "keywords": [
     "porkbun",
     "dns",
