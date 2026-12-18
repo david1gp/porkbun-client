@@ -220,22 +220,22 @@ using `cliClientCreate`, `cliInputValidate`, the public API function and
 
 All live under `src/shared/schema/`, with same-file derived PascalCase types:
 
-| Schema | Meaning |
-| --- | --- |
-| `porkbunDomainSchema` | Trimmed, lowercase DNS hostname; punycode for IDNs |
-| `porkbunYesNoSchema`, `porkbunOnOffSchema` | Exact string switches |
-| `porkbunCentsSchema` | Integer >= 0; use only for USD cents fields |
-| `porkbunDnsRecordTypeSchema` | A, AAAA, MX, CNAME, ALIAS, TXT, NS, SRV, TLSA, CAA, SSHFP, HTTPS, SVCB, DS |
-| `porkbunDnsWriteWarningsSchema` | Advisory string array; never treat as a failed write |
-| `porkbunStatusSchema` | SUCCESS / ERROR |
-| `porkbunBasicResponseSchema` | Required status, optional warnings/message/code |
-| `porkbunErrorResponseSchema` | ERROR + message, optional machine code/account/TTL/next_action |
-| `porkbunIpResponseSchema` | IpResponse from the spec; shared by ping and IP |
-| `porkbunDryRunPreviewSchema` | Complete DryRunPreviewResponse; optional fields match spec |
-| `porkbunRateLimitSchema` | One window: optional TTL/limit/used/naturalLanguage |
-| `porkbunLimitsSchema` | Optional attempts/success windows; checks use RateLimit directly |
-| `porkbunPayWithSchema` | usdc / card |
-| `porkbunScopeSchema` | account/dns/domains/email/funding/hosting/none/purchase/read/full |
+| Schema                                     | Meaning                                                                    |
+| ------------------------------------------ | -------------------------------------------------------------------------- |
+| `porkbunDomainSchema`                      | Trimmed, lowercase DNS hostname; punycode for IDNs                         |
+| `porkbunYesNoSchema`, `porkbunOnOffSchema` | Exact string switches                                                      |
+| `porkbunCentsSchema`                       | Integer >= 0; use only for USD cents fields                                |
+| `porkbunDnsRecordTypeSchema`               | A, AAAA, MX, CNAME, ALIAS, TXT, NS, SRV, TLSA, CAA, SSHFP, HTTPS, SVCB, DS |
+| `porkbunDnsWriteWarningsSchema`            | Advisory string array; never treat as a failed write                       |
+| `porkbunStatusSchema`                      | SUCCESS / ERROR                                                            |
+| `porkbunBasicResponseSchema`               | Required status, optional warnings/message/code                            |
+| `porkbunErrorResponseSchema`               | ERROR + message, optional machine code/account/TTL/next_action             |
+| `porkbunIpResponseSchema`                  | IpResponse from the spec; shared by ping and IP                            |
+| `porkbunDryRunPreviewSchema`               | Complete DryRunPreviewResponse; optional fields match spec                 |
+| `porkbunRateLimitSchema`                   | One window: optional TTL/limit/used/naturalLanguage                        |
+| `porkbunLimitsSchema`                      | Optional attempts/success windows; checks use RateLimit directly           |
+| `porkbunPayWithSchema`                     | usdc / card                                                                |
+| `porkbunScopeSchema`                       | account/dns/domains/email/funding/hosting/none/purchase/read/full          |
 
 Use a field's actual spec type rather than a superficially similar shared schema:
 not every money-looking value is integer cents, and scope arrays may allow future

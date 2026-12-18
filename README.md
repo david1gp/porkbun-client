@@ -33,9 +33,7 @@ porkbun --help
 Enable API access for your domains in Porkbun and provide an API key and secret. Never commit credentials.
 
 ```ts
-import {
-  porkbunClientCreate, utilityPing, dnsRecordCreate, domainList,
-} from '@adaptive-ds/porkbun-client'
+import { porkbunClientCreate, utilityPing, dnsRecordCreate, domainList } from "@adaptive-ds/porkbun-client"
 
 const created = porkbunClientCreate({
   apiKey: process.env.PORKBUN_API_KEY,
@@ -48,10 +46,13 @@ const ping = await utilityPing(client)
 if (ping.success) console.log(ping.data)
 
 const record = await dnsRecordCreate(client, {
-  domain: 'example.com', name: 'www', type: 'A', content: '192.0.2.1',
+  domain: "example.com",
+  name: "www",
+  type: "A",
+  content: "192.0.2.1",
 })
 if (!record.success) {
-  if (record.code === 'API_KEY_REQUIRED') console.error('Configure both API keys')
+  if (record.code === "API_KEY_REQUIRED") console.error("Configure both API keys")
   else console.error(record.code, record.statusCode, record.errorMessage)
 } else {
   console.log(record.data)
@@ -68,14 +69,14 @@ The client and endpoint calls return `Result` values. Check `success` before rea
 A registration costs money. Check availability and price, explicitly agree to the terms, and review a dry run before making a real purchase. The `cost` must match the total in USD cents for the minimum duration; obtain and verify it from the check response rather than assuming the example value.
 
 ```ts
-import { domainCheck, domainCreate } from '@adaptive-ds/porkbun-client'
+import { domainCheck, domainCreate } from "@adaptive-ds/porkbun-client"
 
-const checked = await domainCheck(client, { domain: 'example.com' })
+const checked = await domainCheck(client, { domain: "example.com" })
 if (!checked.success) throw new Error(checked.errorMessage)
 console.log(checked.data.response) // Review availability, price and minimum duration.
 
 // Replace with the verified total price in cents and your chosen available domain.
-const registration = { domain: 'example.com', cost: 1000, agreeToTerms: 'yes' as const }
+const registration = { domain: "example.com", cost: 1000, agreeToTerms: "yes" as const }
 const preview = await domainCreate(client, { ...registration, dryRun: true })
 if (!preview.success) throw new Error(preview.errorMessage)
 console.log(preview.data)
@@ -88,27 +89,27 @@ console.log(preview.data)
 
 Functions below take a client and, except parameterless operations such as `utilityPing`, an input object. Endpoint-specific schemas, response types, and endpoint definitions live alongside the functions. See the [official API documentation](https://porkbun.com/api/json/v3/documentation) for field semantics and permissions.
 
-| Context | Functions |
-| --- | --- |
-| account | `accountApiSettingsGet`, `accountAutoTopupGet`, `accountAutoTopupSet`, `accountBalanceGet`, `accountEmailVerificationConfirm`, `accountEmailVerificationSend`, `accountInviteCreate`, `accountInviteStatusGet`, `accountInvoiceGet`, `accountInvoiceList`, `accountInvoicePdfGet`, `accountPhoneVerificationConfirm`, `accountPhoneVerificationSend`, `accountTopup`, `accountTopupCrypto`, `accountTopupCryptoStatusGet`, `accountTopupMpp` |
-| apiKey | `apiKeyRequest`, `apiKeyRetrieve`, `apiKeyRevoke` |
-| cloudflare | `cloudflareConnect`, `cloudflareConnectionGet`, `cloudflareDisconnect`, `cloudflareInventoryList`, `cloudflareMoveGet`, `cloudflareMovePreview`, `cloudflareMoveRetry`, `cloudflareMoveRollback`, `cloudflareProxySet`, `cloudflareQueueList`, `cloudflareRecordCreate`, `cloudflareRecordDelete`, `cloudflareRecordEdit`, `cloudflareRecordList`, `cloudflareZoneGet`, `cloudflareZoneSettingsGet`, `cloudflareZoneSettingsSet` |
-| dns | `dnsHistoryDiff`, `dnsHistoryList`, `dnsHistoryRestore`, `dnsImport`, `dnsPreflight`, `dnsRecordCreate`, `dnsRecordDelete`, `dnsRecordDeleteByNameType`, `dnsRecordEdit`, `dnsRecordEditByNameType`, `dnsRecordGet`, `dnsRecordList`, `dnsRecordListByNameType`, `dnsScan` |
-| dnssec | `dnssecRecordCreate`, `dnssecRecordDelete`, `dnssecRecordList` |
-| domain | `domainAutoRenewUpdate`, `domainCheck`, `domainCheckBulk`, `domainContactList`, `domainContactUpdate`, `domainCreate`, `domainGet`, `domainList`, `domainNameserverList`, `domainNameserverUpdate`, `domainRegistrationRequirementsGet`, `domainRenew` |
-| email | `emailForwardCreate`, `emailForwardDelete`, `emailForwardList`, `emailMailboxCreate`, `emailMailboxList`, `emailMailboxRenew`, `emailMailboxSetup`, `emailPasswordSet` |
-| glue | `glueCreate`, `glueDelete`, `glueList`, `glueUpdate` |
-| hosting | `hostingAutoRenewUpdate`, `hostingBackupCreate`, `hostingBackupDelete`, `hostingBackupList`, `hostingBackupRestore`, `hostingCreate`, `hostingDelete`, `hostingDirCreate`, `hostingFileDelete`, `hostingFileDeploy`, `hostingFileList`, `hostingGet`, `hostingPhpVersionSet`, `hostingPlanList`, `hostingSearchVisibilitySet`, `hostingSslReissue`, `hostingStagingCreate`, `hostingStagingDelete`, `hostingStagingEnvironmentSet`, `hostingStagingGateSet`, `hostingStagingGet`, `hostingStagingGuardSet`, `hostingStagingPublish`, `hostingStagingReset`, `hostingWordPressVersionSet`, `hostingWpCredentialCreate`, `hostingWpCredentialDelete`, `hostingWpCredentialList` |
-| linkInBio | `linkInBioAppearanceUpdate`, `linkInBioCreate`, `linkInBioGet`, `linkInBioLinkCreate`, `linkInBioLinkDelete`, `linkInBioLinkEdit`, `linkInBioLinkReorder`, `linkInBioProfileUpdate`, `linkInBioSettingsUpdate`, `linkInBioSocialsUpdate` |
-| market | `aftermarketSearch`, `closeoutBuy`, `closeoutGet`, `closeoutSearch`, `marketplaceList` |
-| mock | `mockEndpointCall`, `mockEndpointList` |
-| pricing | `pricingGet` |
-| sandbox | `sandboxReset`, `sandboxTopup`, `sandboxWebhookTrigger` |
-| ssl | `sslBundleGet` |
-| transfer | `transferAuthCodeUpdate`, `transferCancel`, `transferCreate`, `transferGet`, `transferList`, `transferPrepare`, `transferSetupGet`, `transferStart` |
-| urlForward | `urlForwardCreate`, `urlForwardDelete`, `urlForwardList` |
-| utility | `utilityIp`, `utilityPing` |
-| webhook | `webhookCreate`, `webhookDelete`, `webhookDeliveryGet`, `webhookDeliveryList`, `webhookDeliveryResend`, `webhookEventTypeList`, `webhookGet`, `webhookList`, `webhookSecretRotate`, `webhookTest`, `webhookUpdate` |
+| Context    | Functions                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| account    | `accountApiSettingsGet`, `accountAutoTopupGet`, `accountAutoTopupSet`, `accountBalanceGet`, `accountEmailVerificationConfirm`, `accountEmailVerificationSend`, `accountInviteCreate`, `accountInviteStatusGet`, `accountInvoiceGet`, `accountInvoiceList`, `accountInvoicePdfGet`, `accountPhoneVerificationConfirm`, `accountPhoneVerificationSend`, `accountTopup`, `accountTopupCrypto`, `accountTopupCryptoStatusGet`, `accountTopupMpp`                                                                                                                                                                                                                                  |
+| apiKey     | `apiKeyRequest`, `apiKeyRetrieve`, `apiKeyRevoke`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| cloudflare | `cloudflareConnect`, `cloudflareConnectionGet`, `cloudflareDisconnect`, `cloudflareInventoryList`, `cloudflareMoveGet`, `cloudflareMovePreview`, `cloudflareMoveRetry`, `cloudflareMoveRollback`, `cloudflareProxySet`, `cloudflareQueueList`, `cloudflareRecordCreate`, `cloudflareRecordDelete`, `cloudflareRecordEdit`, `cloudflareRecordList`, `cloudflareZoneGet`, `cloudflareZoneSettingsGet`, `cloudflareZoneSettingsSet`                                                                                                                                                                                                                                              |
+| dns        | `dnsHistoryDiff`, `dnsHistoryList`, `dnsHistoryRestore`, `dnsImport`, `dnsPreflight`, `dnsRecordCreate`, `dnsRecordDelete`, `dnsRecordDeleteByNameType`, `dnsRecordEdit`, `dnsRecordEditByNameType`, `dnsRecordGet`, `dnsRecordList`, `dnsRecordListByNameType`, `dnsScan`                                                                                                                                                                                                                                                                                                                                                                                                    |
+| dnssec     | `dnssecRecordCreate`, `dnssecRecordDelete`, `dnssecRecordList`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| domain     | `domainAutoRenewUpdate`, `domainCheck`, `domainCheckBulk`, `domainContactList`, `domainContactUpdate`, `domainCreate`, `domainGet`, `domainList`, `domainNameserverList`, `domainNameserverUpdate`, `domainRegistrationRequirementsGet`, `domainRenew`                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| email      | `emailForwardCreate`, `emailForwardDelete`, `emailForwardList`, `emailMailboxCreate`, `emailMailboxList`, `emailMailboxRenew`, `emailMailboxSetup`, `emailPasswordSet`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| glue       | `glueCreate`, `glueDelete`, `glueList`, `glueUpdate`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| hosting    | `hostingAutoRenewUpdate`, `hostingBackupCreate`, `hostingBackupDelete`, `hostingBackupList`, `hostingBackupRestore`, `hostingCreate`, `hostingDelete`, `hostingDirCreate`, `hostingFileDelete`, `hostingFileDeploy`, `hostingFileList`, `hostingGet`, `hostingPhpVersionSet`, `hostingPlanList`, `hostingSearchVisibilitySet`, `hostingSslReissue`, `hostingStagingCreate`, `hostingStagingDelete`, `hostingStagingEnvironmentSet`, `hostingStagingGateSet`, `hostingStagingGet`, `hostingStagingGuardSet`, `hostingStagingPublish`, `hostingStagingReset`, `hostingWordPressVersionSet`, `hostingWpCredentialCreate`, `hostingWpCredentialDelete`, `hostingWpCredentialList` |
+| linkInBio  | `linkInBioAppearanceUpdate`, `linkInBioCreate`, `linkInBioGet`, `linkInBioLinkCreate`, `linkInBioLinkDelete`, `linkInBioLinkEdit`, `linkInBioLinkReorder`, `linkInBioProfileUpdate`, `linkInBioSettingsUpdate`, `linkInBioSocialsUpdate`                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| market     | `aftermarketSearch`, `closeoutBuy`, `closeoutGet`, `closeoutSearch`, `marketplaceList`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| mock       | `mockEndpointCall`, `mockEndpointList`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| pricing    | `pricingGet`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| sandbox    | `sandboxReset`, `sandboxTopup`, `sandboxWebhookTrigger`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ssl        | `sslBundleGet`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| transfer   | `transferAuthCodeUpdate`, `transferCancel`, `transferCreate`, `transferGet`, `transferList`, `transferPrepare`, `transferSetupGet`, `transferStart`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| urlForward | `urlForwardCreate`, `urlForwardDelete`, `urlForwardList`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| utility    | `utilityIp`, `utilityPing`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| webhook    | `webhookCreate`, `webhookDelete`, `webhookDeliveryGet`, `webhookDeliveryList`, `webhookDeliveryResend`, `webhookEventTypeList`, `webhookGet`, `webhookList`, `webhookSecretRotate`, `webhookTest`, `webhookUpdate`                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 `hostingFileCollect` and `hostingFileDeployBatched` are also available for local file collection and batched uploads. Webhook receiver helpers are described below.
 
@@ -175,17 +176,17 @@ Paid or destructive endpoint commands require `--yes`, unless the endpoint suppo
 Pass the untouched request to `webhookRequestParse`: it reads the raw body, verifies the signature and timestamp, then parses and validates the event. Do not parse the body first. Store the webhook secret securely.
 
 ```ts
-import { webhookRequestParse } from '@adaptive-ds/porkbun-client'
+import { webhookRequestParse } from "@adaptive-ds/porkbun-client"
 
 Bun.serve({
   port: 3000,
   async fetch(request) {
-    if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 })
+    if (request.method !== "POST") return new Response("Method not allowed", { status: 405 })
     const event = await webhookRequestParse(request, process.env.PORKBUN_WEBHOOK_SECRET!)
-    if (!event.success) return new Response('Invalid webhook', { status: 401 })
+    if (!event.success) return new Response("Invalid webhook", { status: 401 })
     console.log(event.data.event)
     // Dispatch event.data and make your handler safe against duplicate deliveries.
-    return new Response('OK')
+    return new Response("OK")
   },
 })
 ```
@@ -197,22 +198,25 @@ For custom receivers, `webhookSignatureVerify` accepts `secret`, `timestamp`, `s
 Generate a verifier/challenge pair, send the challenge, direct the account holder to the returned approval URL, then retrieve the approved key using the original verifier. Keep the verifier and returned secret private. Request only the scopes you need.
 
 ```ts
-import { porkbunClientCreate, apiKeyRequest, apiKeyRetrieve } from '@adaptive-ds/porkbun-client'
-import { apiKeyPkcePairCreate } from '@adaptive-ds/porkbun-client/apiKey/model/apiKeyPkcePairCreate'
+import { porkbunClientCreate, apiKeyRequest, apiKeyRetrieve } from "@adaptive-ds/porkbun-client"
+import { apiKeyPkcePairCreate } from "@adaptive-ds/porkbun-client/apiKey/model/apiKeyPkcePairCreate"
 
 const created = porkbunClientCreate()
 if (!created.success) throw new Error(created.errorMessage)
 const client = created.data
 const { codeVerifier, codeChallenge } = await apiKeyPkcePairCreate()
 const request = await apiKeyRequest(client, {
-  name: 'My DNS updater', codeChallenge, codeChallengeMethod: 'S256', scopes: ['dns'],
+  name: "My DNS updater",
+  codeChallenge,
+  codeChallengeMethod: "S256",
+  scopes: ["dns"],
 })
 if (!request.success) throw new Error(request.errorMessage)
-console.log('Approve:', request.data.authUrl)
+console.log("Approve:", request.data.authUrl)
 // After approval, poll as appropriate; PENDING is not an approved key.
 const key = await apiKeyRetrieve(client, { requestToken: request.data.requestToken, codeVerifier })
 if (!key.success) throw new Error(key.errorMessage)
-if (key.data.status === 'SUCCESS') {
+if (key.data.status === "SUCCESS") {
   // Store key.data.apikey and key.data.secretapikey securely.
 }
 ```
