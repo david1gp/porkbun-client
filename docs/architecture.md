@@ -265,7 +265,7 @@ argument, so `test:e2e` deliberately passes the explicit `./e2e/*.e2e.ts` glob.
 ```sh
 bun install
 bun check
-bun run lint                    # biome check src e2e
+bun run lint                    # bun lint
 bun test src                    # offline unit/CLI tests
 bun run build
 bun run test:e2e                # live MOCK only
