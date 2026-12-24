@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "rm -rf ./dist && bunx tsc -p ./tsconfig.lib.json && chmod +x ./dist/cli.js",
-    "check": "bunx tsc --noEmit && bun run format:check",
+    "check": "bun --check && bun run format:check",
     "format": "bun fmt --no-script",
     "format:check": "bun fmt --no-script --check",
     "test": "bun test src",
