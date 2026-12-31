@@ -151,7 +151,6 @@ import { webhookSecretRotateEndpoint } from "./webhook/endpoint/webhookSecretRot
 import { webhookTestEndpoint } from "./webhook/endpoint/webhookTestEndpoint.js"
 import { webhookUpdateEndpoint } from "./webhook/endpoint/webhookUpdateEndpoint.js"
 
-/** All implemented API operations, including one representative per GET/POST mirror. */
 export const porkbunEndpointList = [
   accountApiSettingsGetEndpoint,
   accountAutoTopupGetEndpoint,

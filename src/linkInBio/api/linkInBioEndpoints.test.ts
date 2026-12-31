@@ -215,9 +215,6 @@ const specResponse2 = {
   },
 } as const
 
-// Static fixtures resolved from OpenAPI request properties and response property
-// examples (with typed placeholders for fields without examples). Cloudflare's
-// unspecified response objects intentionally produce {} here, as does its mock.
 const cases = [
   {
     endpoint: linkInBioAppearanceUpdateEndpoint,

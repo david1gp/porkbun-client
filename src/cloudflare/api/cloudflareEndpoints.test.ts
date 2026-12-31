@@ -21,9 +21,6 @@ import { cloudflareZoneGetEndpoint } from "../endpoint/cloudflareZoneGetEndpoint
 import { cloudflareZoneSettingsGetEndpoint } from "../endpoint/cloudflareZoneSettingsGetEndpoint.js"
 import { cloudflareZoneSettingsSetEndpoint } from "../endpoint/cloudflareZoneSettingsSetEndpoint.js"
 
-// Static fixtures resolved from OpenAPI request properties and response property
-// examples (with typed placeholders for fields without examples). Cloudflare's
-// unspecified response objects intentionally produce {} here, as does its mock.
 const cases = [
   {
     endpoint: cloudflareConnectEndpoint,

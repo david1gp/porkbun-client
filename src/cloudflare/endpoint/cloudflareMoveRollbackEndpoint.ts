@@ -15,7 +15,6 @@ export const cloudflareMoveRollbackEndpoint = porkbunEndpointDefine({
   scope: "domains",
   agent: { safe: false, cost: false, destructive: false, reversible: true, requiresConfirmation: true },
   brief: "Undo a completed move (restore Porkbun nameservers)",
-  // dryRun is documented in the operation prose, but missing from requestBody.
   inputSchema: a.object({
     dryRun: a.optional(a.pipe(a.boolean(), a.description("Validate without making changes"))),
     domain: a.pipe(a.string(), a.description("domain")),

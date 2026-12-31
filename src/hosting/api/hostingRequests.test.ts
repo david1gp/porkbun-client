@@ -32,9 +32,6 @@ import { hostingWpCredentialCreateEndpoint } from "../endpoint/hostingWpCredenti
 import { hostingWpCredentialDeleteEndpoint } from "../endpoint/hostingWpCredentialDeleteEndpoint.js"
 import { hostingWpCredentialListEndpoint } from "../endpoint/hostingWpCredentialListEndpoint.js"
 
-// Static fixtures resolved from OpenAPI request properties and response property
-// examples (with typed placeholders for fields without examples). Cloudflare's
-// unspecified response objects intentionally produce {} here, as does its mock.
 const cases = [
   {
     endpoint: hostingAutoRenewUpdateEndpoint,

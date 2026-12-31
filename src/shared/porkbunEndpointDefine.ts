@@ -26,7 +26,6 @@ type PathValid<Path extends string, Input> =
       : false
     : false
 
-/** Invalid path placeholders are a compile-time error, not an untyped URL bug. */
 export function porkbunEndpointDefine<
   const TInput extends a.GenericSchema<Record<string, unknown>, Record<string, unknown>> & {
     readonly entries: a.ObjectEntries

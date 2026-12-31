@@ -7,7 +7,6 @@ type SchemaNode = a.GenericSchema & {
   readonly pipe?: readonly { readonly type: string }[]
 }
 
-/** Valibot preserves its schema type on pipes; wrappers need unwrapping. */
 export function cliSchemaInspect(schema: a.GenericSchema): { schema: SchemaNode; brief?: string; optional: boolean } {
   let node = schema as SchemaNode
   let brief = a.getDescription(node)

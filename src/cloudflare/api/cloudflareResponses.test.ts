@@ -9,7 +9,6 @@ import { cloudflareRecordEditEndpoint } from "../endpoint/cloudflareRecordEditEn
 import { cloudflareZoneSettingsSetEndpoint } from "../endpoint/cloudflareZoneSettingsSetEndpoint.js"
 
 const record = { id: "rec1", type: "A", name: "example.com", content: "192.0.2.1", ttl: 1, proxied: false }
-// Prose/MCP-derived fixtures: the live mock is {}, not a preview example.
 const cases: { endpoint: PorkbunEndpoint; preview: Record<string, unknown> }[] = [
   {
     endpoint: cloudflareConnectEndpoint,
@@ -34,7 +33,6 @@ for (const { endpoint, preview } of cases) {
     expect(a.safeParse(endpoint.responseSchema, { ...response, dryRun: "true" }).success).toBe(false)
     expect(a.safeParse(endpoint.responseSchema, { ...response, wouldSucceed: "yes" }).success).toBe(false)
     expect(a.safeParse(endpoint.responseSchema, { status: "SUCCESS", ...preview }).success).toBe(true)
-    // Deliberate mock discrepancy: no documented fields are present upstream.
     expect(a.safeParse(endpoint.responseSchema, {}).success).toBe(true)
   })
 }

@@ -1,7 +1,6 @@
 import type * as a from "valibot"
 import type { PorkbunScope } from "./schema/porkbunScopeSchema.js"
 
-/** Object schemas keep entries introspectable by the generic CLI. */
 export type PorkbunEndpoint<
   TInput extends a.GenericSchema<Record<string, unknown>, Record<string, unknown>> & {
     readonly entries: a.ObjectEntries
@@ -24,7 +23,6 @@ export type PorkbunEndpoint<
   readonly brief: string
   readonly inputSchema: TInput
   readonly responseSchema: TResponse
-  /** OpenAPI query serialization; defaults to form + explode:true. */
   readonly query?: Partial<
     Record<
       keyof a.InferInput<TInput>,

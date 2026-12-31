@@ -13,7 +13,6 @@ export const cloudflareDisconnectEndpoint = porkbunEndpointDefine({
   scope: "domains",
   agent: { safe: false, cost: false, destructive: true, reversible: true, requiresConfirmation: true },
   brief: "Remove the stored Cloudflare connection",
-  // dryRun is documented in the operation prose, but missing from requestBody.
   inputSchema: a.object({ dryRun: a.optional(a.pipe(a.boolean(), a.description("Validate without making changes"))) }),
   responseSchema: cloudflareWriteResponseSchemaCreate({
     status: a.optional(a.string()),

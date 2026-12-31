@@ -13,8 +13,6 @@ export const hostingCreateEndpoint = porkbunEndpointDefine({
   brief: "Provision static, WordPress or Link in Bio hosting",
   inputSchema: a.object({
     sku: a.pipe(
-      // The request enum is stale: the operation description also provisions
-      // CLOUDWORDPRESS… and explicitly lists both paid Link in Bio SKUs.
       a.union([
         a.picklist(["PIXIESECURESTATICM2", "PIXIESECURESTATICY2", "PIXIELINKSM1", "PIXIELINKSY1"]),
         a.custom<`CLOUDWORDPRESS${string}`>(

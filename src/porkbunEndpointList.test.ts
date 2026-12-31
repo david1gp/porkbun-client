@@ -66,7 +66,6 @@ function responseKeys(schema: a.GenericSchema): string[] {
   return []
 }
 
-// Explicit, field-specific exceptions to known omissions in the checked-in OpenAPI document.
 const exceptions: {
   extra: Record<string, { operations: readonly string[]; reason: string }>
   optional: Record<string, Record<string, string>>
@@ -74,8 +73,6 @@ const exceptions: {
 } = {
   extra: {
     dryRun: {
-      // Hosting/Cloudflare/Link in Bio promise this in the operation descriptions;
-      // DNS/nameservers document it in spec/api-description.md and docs/architecture.md.
       reason: "Documented validate-only mode; missing from the OpenAPI request property list",
       operations: [
         "cloudflareDisconnect",
@@ -119,7 +116,6 @@ const exceptions: {
     },
   },
   optional: {},
-  // The mock operation descriptions explicitly say credential-free but omit security: [].
   public: {
     mockEndpointCall: "Credential-free mock operation; upstream omitted security: []",
     mockEndpointList: "Credential-free mock catalog; upstream omitted security: []",
@@ -137,7 +133,6 @@ const operations = Object.entries(spec.paths).flatMap(([path, methods]) =>
 describe("endpoint registry spec coverage", () => {
   test(`covers all ${operations.length} spec method/path pairs, including GET/POST mirrors`, () => {
     const uncovered = operations.filter(({ path }) => {
-      // mockEndpointCall handles slash-separated paths itself rather than generic path encoding.
       if (path === "/mock/{path}") return !endpoints.some((endpoint) => endpoint.op === "mockEndpointCall")
       return !endpoints.some((endpoint) => pathNormalize(endpoint.path) === path)
     })
@@ -146,7 +141,6 @@ describe("endpoint registry spec coverage", () => {
 
   test("has no duplicate operation names or paths", () => {
     expect(new Set(endpoints.map((endpoint) => endpoint.op)).size).toBe(endpoints.length)
-    // GET /account/autoTopup reads settings; POST configures them, so this is not a mirror.
     const singleOperationPaths = endpoints.filter((endpoint) => endpoint.path !== "/account/autoTopup")
     expect(new Set(singleOperationPaths.map((endpoint) => pathNormalize(endpoint.path))).size).toBe(
       singleOperationPaths.length,

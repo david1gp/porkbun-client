@@ -72,8 +72,6 @@ function cliRunInputsPrepare(inputs: readonly string[]): Result<CliRunInputs> {
       continue
     }
 
-    // Stricli resolves routes before scanning flags. Move global flags to the
-    // leaf so `porkbun --mock utility ping` works as well as trailing flags.
     if (input === "--mock" || input === "--no-mock" || input?.startsWith("--mock=")) {
       globalInputs.push(input)
       continue

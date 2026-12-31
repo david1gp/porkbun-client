@@ -33,7 +33,6 @@ export const hostingCommand = buildRouteMap({
   routes: {
     planList: cliEndpointCommandCreate(hostingPlanListEndpoint),
     create: cliEndpointCommandCreate(hostingCreateEndpoint, {
-      // The SKU union is a scalar, not JSON; validate the raw CLI string.
       extraFlags: {
         sku: cliOptionCreate(hostingCreateEndpoint.inputSchema.entries.sku, "Provisionable SKU from hosting plan-list"),
       },

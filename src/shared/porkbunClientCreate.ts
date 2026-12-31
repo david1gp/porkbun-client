@@ -23,7 +23,6 @@ export type PorkbunClientCreateInput = a.InferInput<typeof inputSchema>
 export function porkbunClientCreate(input: PorkbunClientCreateInput = {}): Result<PorkbunClient> {
   const op = "porkbunClientCreate"
   const parsed = a.safeParse(inputSchema, input)
-  // Do not include client input in errors: it contains secrets.
   if (!parsed.success) return createResultError(op, a.summarize(parsed.issues))
   return createResult({
     ...parsed.output,

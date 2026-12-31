@@ -1,4 +1,3 @@
-/** Request with the challenge, let the account holder approve authUrl, then retrieve with the verifier. */
 export async function apiKeyPkcePairCreate(): Promise<{ codeVerifier: string; codeChallenge: string }> {
   const encode = (bytes: Uint8Array) =>
     btoa(Array.from(bytes, (byte) => String.fromCharCode(byte)).join(""))

@@ -35,8 +35,6 @@ export function cliEndpointCommandCreate<E extends PorkbunEndpoint>(
     async func(this: CliCommandContext, flags: Flags) {
       const input: Record<string, unknown> = {}
       for (const key of Object.keys(endpoint.inputSchema.entries)) {
-        // Stricli returns [] for an omitted optional variadic flag. Omit it so
-        // Valibot optional/default semantics remain the source of truth.
         const value = flags[key]
         if (value !== undefined && !(Array.isArray(value) && value.length === 0)) input[key] = value
       }
@@ -75,8 +73,6 @@ export function cliEndpointCommandCreate<E extends PorkbunEndpoint>(
         await porkbunEndpointCall(client.data, endpoint, mapped, { idempotencyKey: flags.idempotencyKey }),
       )
     },
-    // This assertion is the runtime-schema/Stricli boundary. Every generated
-    // flag is typed as a Stricli Flag above; the final input is validated again.
     parameters: { flags: flags as FlagParametersForType<Flags, CliCommandContext> },
     docs: { brief: endpoint.brief },
   })

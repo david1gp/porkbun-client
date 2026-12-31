@@ -4,7 +4,6 @@ import type { PorkbunRequestOptions } from "../../shared/PorkbunRequestOptions.j
 import type { HostingFileDeployInput, HostingFileDeployResponse } from "../endpoint/hostingFileDeployEndpoint.js"
 import { hostingFileDeploy } from "./hostingFileDeploy.js"
 
-/** Keep each serialized request, including credentials, within the API's 10 MB limit. */
 export async function hostingFileDeployBatched(
   client: PorkbunClient,
   input: HostingFileDeployInput,
@@ -30,8 +29,6 @@ export async function hostingFileDeployBatched(
   const deployed: string[] = []
   const skipped: NonNullable<HostingFileDeployResponse["skipped"]> = []
   for (const [index, files] of batches.entries()) {
-    // Different payloads must never share an idempotency key. Stable suffixes
-    // make a repeated batched deployment safe while preserving the first key.
     const idempotencyKey = options?.idempotencyKey
       ? index === 0
         ? options.idempotencyKey

@@ -35,8 +35,6 @@ export function cliEndpointFlagCreate(entrySchema: a.GenericSchema, name: string
       return { ...configuration, kind: "parsed", variadic: true, parse: (input: string) => input }
     }
   }
-  // Stricli parsers must throw on invalid text. cliApplicationText converts this
-  // framework boundary exception into the normal JSON ResultErr contract.
   return cliOptionCreate(a.pipe(a.string(), a.parseJson(), entrySchema), configuration.brief, {
     optional: configuration.optional,
   })

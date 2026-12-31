@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { createResultError, type ResultErr } from "#result"
 
-// Error extraction is tolerant, even if a proxy/server sends an incomplete error.
 const errorDetailsSchema = a.looseObject({
   message: a.optional(a.string()),
   code: a.optional(a.string()),

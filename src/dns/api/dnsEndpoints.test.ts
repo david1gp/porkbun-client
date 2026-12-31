@@ -22,8 +22,6 @@ import { dnsRecordListByNameTypeEndpoint } from "../endpoint/dnsRecordListByName
 import { dnsRecordListEndpoint } from "../endpoint/dnsRecordListEndpoint.js"
 import { dnsScanEndpoint } from "../endpoint/dnsScanEndpoint.js"
 
-// Values from the v3.73 component examples. Retrieve and history intentionally
-// differ in TTL/priority representation; accidentally broadening either is a bug.
 const record = {
   id: "123456789",
   name: "www.example.com",
@@ -316,7 +314,6 @@ for (const row of cases.filter(({ endpoint }) => endpoint.op.includes("ByNameTyp
   }
 }
 
-// The v3.73 prose documents these previews, but omits their 200 oneOf schemas.
 for (const row of cases.filter(({ endpoint }) => "dryRun" in endpoint.inputSchema.entries)) {
   test(`${row.endpoint.op}: dry-run uses DNS preview union, never the paid domain-cost preview`, async () => {
     const preview = { status: "SUCCESS", dryRun: true, wouldSucceed: true, domain: "example.com" }

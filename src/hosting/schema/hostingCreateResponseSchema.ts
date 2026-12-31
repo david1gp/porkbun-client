@@ -27,9 +27,6 @@ const provisioned = a.looseObject({
   message: a.optional(a.string()),
 })
 
-// Hosting previews are not domain registration previews: cost is an object, and
-// the operation is not registration/renewal/transfer. The mock always returns
-// the provisioned example, even with dryRun=true; preview-only fields are optional.
 export const hostingCreateResponseSchema = a.union([
   a.looseObject({ ...provisioned.entries, dryRun: a.optional(a.literal(false)) }),
   a.looseObject({

@@ -15,7 +15,6 @@ export const glueListEndpoint = porkbunEndpointDefine({
   responseSchema: a.looseObject({
     status: a.optional(a.string()),
     hosts: a.optional(
-      // The live mock emits one-element tuples, despite the documented two-element shape.
       a.array(a.tuple([a.string(), a.optional(a.looseObject({ v4: a.array(a.string()), v6: a.array(a.string()) }))])),
     ),
     glue: a.optional(a.array(a.looseObject({ host: a.string(), v4: a.array(a.string()), v6: a.array(a.string()) }))),

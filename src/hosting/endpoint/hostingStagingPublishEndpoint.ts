@@ -11,7 +11,6 @@ export const hostingStagingPublishEndpoint = porkbunEndpointDefine({
   agent: { safe: false, cost: false, destructive: true, reversible: true, requiresConfirmation: true },
   brief: "Publish staging to the live site",
   inputSchema: a.object({
-    // Supported in the operation description, omitted from its request property list.
     dryRun: a.optional(a.pipe(a.boolean(), a.description("Validate without making changes"))),
     domain: a.pipe(a.string(), a.description("domain")),
   }),

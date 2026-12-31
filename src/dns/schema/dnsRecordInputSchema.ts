@@ -1,6 +1,5 @@
 import * as a from "valibot"
 
-/** Common fields; import accepts any type (including ignored NS/SOA) and null priority. */
 export const dnsRecordInputSchema = a.object({
   name: a.optional(
     a.pipe(

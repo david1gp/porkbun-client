@@ -11,7 +11,6 @@ export const hostingSslReissueEndpoint = porkbunEndpointDefine({
   agent: { safe: false, cost: false, destructive: false, reversible: true, requiresConfirmation: false },
   brief: "Restart SSL issuance",
   inputSchema: a.object({
-    // Supported in the operation description, omitted from its request property list.
     dryRun: a.optional(a.pipe(a.boolean(), a.description("Validate without making changes"))),
     domain: a.pipe(a.string(), a.description("domain")),
   }),

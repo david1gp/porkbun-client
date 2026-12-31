@@ -1,4 +1,3 @@
-/** OpenAPI form/explode is the default (arrays repeat their parameter). */
 export function porkbunQueryAppend(
   url: URL,
   key: string,

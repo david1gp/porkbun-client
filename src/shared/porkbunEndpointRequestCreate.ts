@@ -4,7 +4,6 @@ import type { PorkbunEndpoint } from "./PorkbunEndpoint.js"
 import type { PorkbunRequestOptions } from "./PorkbunRequestOptions.js"
 import { porkbunQueryAppend } from "./porkbunQueryAppend.js"
 
-/** Input must already be validated. Serialization/URL/header errors remain Results. */
 export function porkbunEndpointRequestCreate(
   client: PorkbunClient,
   endpoint: PorkbunEndpoint,

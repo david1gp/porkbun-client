@@ -1,7 +1,6 @@
 import * as a from "valibot"
 import { dnsHistoryRecordSchema } from "./dnsHistoryRecordSchema.js"
 
-/** DNS validation previews are not paid registration/renewal previews. */
 export const dnsDryRunResponseSchema = a.looseObject({
   status: a.string(),
   dryRun: a.literal(true),

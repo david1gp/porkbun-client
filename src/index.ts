@@ -1,4 +1,3 @@
-// Public library and reusable CLI builders. The executable is intentionally not imported.
 export * from "./account/accountCommand.js"
 export * from "./account/accountInvoicePdfCommand.js"
 export * from "./account/api/accountApiSettingsGet.js"
